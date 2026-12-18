@@ -1,0 +1,5 @@
+polars>=1.0
+deltalake>=0.20
+pyarrow
+pytest
+openpyxl

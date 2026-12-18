@@ -1,0 +1,49 @@
+field,measurement,unit,meaning,in_cleaned_csv,note
+Numero_capas_r,robot,,Layer number.,layer,
+Task_State,robot,,Robot program state.,task_state,"1 stopped, 2 paused, 3 running."
+Arc_state_r,plc,,Status code of the welding power source.,arc_state_code,"8559 / 9071 = welding, 0 = off."
+Arc_voltage_r,plc,V,Arc voltage.,arc_voltage_V,
+Real_current,plc,A,Welding current.,current_A,Sampled at 5 Hz from a 25 Hz pulse: not an average current.
+tcp_x_r,robot,mm,Torch position X.,tcp_x_mm,
+tcp_y_r,robot,mm,Torch position Y.,tcp_y_mm,
+tcp_z_r,robot,mm,Torch position Z (height).,tcp_z_mm,
+TCP_SPEED_r,robot,mm/s,Torch travel speed.,tcp_speed,
+Babystepping_r,robot,mm,Operator height correction applied by the robot.,z_correction_mm,
+Corriente_pico_t,process_control_ui,A,Peak current setpoint.,current_peak_set_A,
+Corriente_segunda_t,process_control_ui,A,Base current setpoint.,current_base_set_A,
+hz_t,process_control_ui,Hz,Pulse frequency setpoint.,pulse_freq_set_Hz,
+voltage_AVC_t,process_control_ui,V,Arc-voltage target; the robot adjusts height to hold it.,avc_voltage_set_V,
+vel_extrusion_t,process_control_ui,rpm,Wire feed speed setpoint.,wire_feed_set_rpm,Logged as 0 in layers 1–3 (under review).
+AVC_Lorch_r,plc,,Arc-length correction signal from the power source.,,Meaning not confirmed.
+Potencia_soldadura_r,plc,W,Welding power.,,≈ voltage × current.
+M1_extru_speed_r,plc,rpm,Wire motor 1 speed command (read-back).,,65336 = −200 (signed 16-bit).
+M2_extru_speed_r,plc,rpm,Wire motor 2 speed command (read-back).,,65336 = −200 (signed 16-bit).
+M1_head_status_r,plc,,Wire feed head 1 status word.,,
+M2_head_status_r,plc,,Wire feed head 2 status word.,,
+M1_Bobina_status_r,plc,,Wire spool 1 status word.,,
+M2_Bobina_status_r,plc,,Wire spool 2 status word.,,
+Start,process_control_ui,,START button pressed.,,Each press re-sends all setpoints.
+babystepping_z_t,process_control_ui,mm,Operator height correction (target).,,
+Multi_extru_M1_t,process_control_ui,%,Wire 1 speed ratio.,,
+Multi_extru_M2_t,process_control_ui,%,Wire 2 speed ratio.,,
+preflow_t,process_control_ui,s,Gas flow before arc ignition.,,
+c_inicio_t,process_control_ui,%,Start current.,,
+t_c_inicio_t,process_control_ui,s,Time at start current.,,
+upslope_t,process_control_ui,s,Ramp up to main current.,,
+downslope_t,process_control_ui,s,Ramp down before arc off.,,
+c_final_t,process_control_ui,%,Final current.,,
+t_c_final,process_control_ui,s,Time at final current.,,
+postflow_t,process_control_ui,s,Gas flow after arc off.,,
+ui_relleno_crater,process_control_ui,s,Crater fill time at bead end.,,
+Extraccion,process_control_ui,,Fume extraction on/off.,,To be confirmed.
+Habilitar_Robot,process_control_ui,,Robot enabled.,,To be confirmed.
+Reset_alarma,process_control_ui,,Alarm reset button.,,
+AVC_Voltage_r,robot,V,Arc-voltage target read back from the robot.,,"Echo of the setpoint, not a measurement."
+AVC_status_r,robot,,Arc-voltage control on (1) / off (0).,,
+Robot_FAULT,robot,,Robot fault flag.,,
+Robot_HOLD,robot,,Robot hold flag.,,
+Task_line_number,robot,,Current line of the robot program.,,
+delay_encinder_antorcha,robot,s,Delay before torch ignition.,,
+tcp_p_r,robot,°,Torch pitch.,,
+tcp_r_r,robot,°,Torch roll.,,
+tcp_w_r,robot,°,Torch yaw.,,
