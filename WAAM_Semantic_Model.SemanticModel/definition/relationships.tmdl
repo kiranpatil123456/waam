@@ -1,0 +1,40 @@
+relationship Relationship
+	fromColumn: fact_process_sample.run_key
+	toColumn: dim_run.run_key
+
+relationship 'Relationship 1'
+	fromColumn: fact_layer.run_key
+	toColumn: dim_run.run_key
+
+relationship 'Relationship 2'
+	fromColumn: fact_arc_event.run_key
+	toColumn: dim_run.run_key
+
+relationship 'Relationship 3'
+	fromColumn: fact_setpoint_change.run_key
+	toColumn: dim_run.run_key
+
+relationship 'Relationship 4'
+	fromColumn: fact_process_sample.layer
+	toColumn: dim_layer.layer
+
+relationship 'Relationship 5'
+	fromColumn: fact_layer.layer
+	toColumn: dim_layer.layer
+
+relationship 'Relationship 6'
+	fromColumn: fact_setpoint_change.layer
+	toColumn: dim_layer.layer
+
+relationship 'Relationship 7'
+	fromColumn: fact_process_sample.arc_state_code
+	toColumn: dim_arc_state.arc_state_code
+
+relationship 'Relationship 8'
+	fromColumn: fact_process_sample.date_utc
+	toColumn: dim_date.date_utc
+
+relationship 'Relationship 9'
+	fromColumn: fact_setpoint_change.signal
+	toColumn: dim_signal.signal_key
+

@@ -1,0 +1,46 @@
+table dim_arc_state
+	lineageTag: cb97e8fc-5d17-4d67-9bf9-a9e5a59a7abb
+	sourceLineageTag: [dbo].[dim_arc_state]
+
+	column arc_state_code
+		dataType: int64
+		lineageTag: c31cc1b1-a9d8-42b6-a9b7-314311c22918
+		summarizeBy: sum
+		sourceColumn: arc_state_code
+
+	column arc_phase
+		dataType: string
+		lineageTag: facb6295-8f9b-4dee-ac19-d7424766fa52
+		summarizeBy: none
+		sourceColumn: arc_phase
+
+	column is_welding
+		dataType: boolean
+		lineageTag: 59cbdf6e-ae79-4a54-b389-259e95e7bbef
+		summarizeBy: none
+		sourceColumn: is_welding
+
+	column rows_observed
+		dataType: int64
+		lineageTag: 89c78f84-ff37-4e4e-8dda-405d5229dd55
+		summarizeBy: sum
+		sourceColumn: rows_observed
+
+	column seconds_observed
+		dataType: double
+		lineageTag: 7027b352-e7ac-4ac2-a065-a8f467a8d4a8
+		summarizeBy: sum
+		sourceColumn: seconds_observed
+
+	column mapping_source
+		dataType: string
+		lineageTag: 6f97825c-c2e7-4a29-8bc2-e129a5b07d5c
+		summarizeBy: none
+		sourceColumn: mapping_source
+
+	partition dim_arc_state = entity
+		mode: directLake
+		source
+			entityName: dim_arc_state
+			expressionSource: DL_Lakehouse
+

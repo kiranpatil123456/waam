@@ -1,0 +1,78 @@
+table dq_result
+	lineageTag: 6d7144a6-2a20-4303-9882-47c7924a0d3d
+	sourceLineageTag: [dbo].[dq_result]
+
+	measure 'DQ Failed Rules' = CALCULATE(COUNTROWS(dq_result), dq_result[status] = "FAIL")
+		formatString: #,0
+		lineageTag: 289279c9-4686-4d72-86bd-2bdb6da6dd92
+
+	measure 'DQ Warnings' = CALCULATE(COUNTROWS(dq_result), dq_result[status] = "WARN")
+		formatString: #,0
+		lineageTag: fc09bd8b-d124-41c8-bd91-fc38f3454ca4
+
+	column print_id
+		dataType: string
+		lineageTag: 4de0bb77-b701-4fb1-9233-7de15da0b753
+		summarizeBy: none
+		sourceColumn: print_id
+
+	column rule_id
+		dataType: string
+		lineageTag: 37f7b62c-3e1d-4bfa-924a-6c9b5ee33750
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column rule_name
+		dataType: string
+		lineageTag: 0ad1f467-c609-4dfc-8b3f-e1c8a5d14e12
+		summarizeBy: none
+		sourceColumn: rule_name
+
+	column severity
+		dataType: string
+		lineageTag: da7421b9-b350-44f8-9604-6ed6dddf293a
+		summarizeBy: none
+		sourceColumn: severity
+
+	column action
+		dataType: string
+		lineageTag: b3f17655-513e-4be0-8147-d3439e031858
+		summarizeBy: none
+		sourceColumn: action
+
+	column checked_rows
+		dataType: int64
+		lineageTag: c87cf86b-10af-4261-bde1-6abade33371f
+		summarizeBy: sum
+		sourceColumn: checked_rows
+
+	column failed_rows
+		dataType: int64
+		lineageTag: 5eae36f1-35e2-4d7c-b6c5-2308226d1540
+		summarizeBy: sum
+		sourceColumn: failed_rows
+
+	column status
+		dataType: string
+		lineageTag: cd908a42-2f26-4635-94fa-c86b75d35575
+		summarizeBy: none
+		sourceColumn: status
+
+	column detail
+		dataType: string
+		lineageTag: 70ef8507-e89c-453d-b3e2-f56fd5651cfa
+		summarizeBy: none
+		sourceColumn: detail
+
+	column run_ts
+		dataType: dateTime
+		lineageTag: 25129af2-b9e8-404e-aea0-fae7ec8c83ce
+		summarizeBy: none
+		sourceColumn: run_ts
+
+	partition dq_result = entity
+		mode: directLake
+		source
+			entityName: dq_result
+			expressionSource: DL_Lakehouse
+

@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	collation: Latin1_General_100_BIN2_UTF8
+	defaultPowerBIDataSourceVersion: powerBI_V3
+
+annotation PBI_ProTooling = ["SLL"]
+
+ref table fact_process_sample
+ref table fact_layer
+ref table fact_arc_event
+ref table fact_setpoint_change
+ref table dim_run
+ref table dim_layer
+ref table dim_signal
+ref table dim_arc_state
+ref table dim_date
+ref table dq_result
+ref table dq_quarantine
+ref table ref_open_issue
+

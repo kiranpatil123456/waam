@@ -1,0 +1,82 @@
+table fact_arc_event
+	lineageTag: 99984073-a4b8-4fd7-b4ba-1955dd846096
+	sourceLineageTag: [dbo].[fact_arc_event]
+
+	column arc_event_id
+		dataType: int64
+		lineageTag: 17322e86-dc86-4235-bc2a-94c38e7fee6f
+		summarizeBy: count
+		sourceColumn: arc_event_id
+
+	column start_utc
+		dataType: dateTime
+		lineageTag: 3799b843-c742-4420-9877-49ee075e1abd
+		summarizeBy: none
+		sourceColumn: start_utc
+
+	column end_utc
+		dataType: dateTime
+		lineageTag: dfa090af-80d6-4d32-a2c2-fbbd9ee16741
+		summarizeBy: none
+		sourceColumn: end_utc
+
+	column print_run
+		dataType: int64
+		lineageTag: 86a74fe1-2f72-43fc-bd2b-4f2ae664b7c8
+		summarizeBy: sum
+		sourceColumn: print_run
+
+	column layer_start
+		dataType: int64
+		lineageTag: 0ef2156e-af64-4fba-b682-fe8d131eac2e
+		summarizeBy: sum
+		sourceColumn: layer_start
+
+	column layer_end
+		dataType: int64
+		lineageTag: 3be99bf2-eccc-45b4-938b-9136d569e777
+		summarizeBy: sum
+		sourceColumn: layer_end
+
+	column duration_s
+		dataType: double
+		lineageTag: 29fa5857-28d2-4656-8427-9696e24d77ab
+		summarizeBy: sum
+		sourceColumn: duration_s
+
+	column n_rows
+		dataType: int64
+		lineageTag: 2a1fa6b9-67ee-4f55-bfdd-a024a178557b
+		summarizeBy: sum
+		sourceColumn: n_rows
+
+	column arc_voltage_mean_V
+		dataType: double
+		lineageTag: fc78aea9-5d89-4de2-89dd-ad9703a8d6a0
+		summarizeBy: sum
+		sourceColumn: arc_voltage_mean_V
+
+	column current_mean_A_approx
+		dataType: double
+		lineageTag: 686dd071-b65f-49c3-83f3-bfdc268f9924
+		summarizeBy: sum
+		sourceColumn: current_mean_A_approx
+
+	column print_id
+		dataType: string
+		lineageTag: 7bac5268-f2b5-4f54-8c84-7d52f5000a99
+		summarizeBy: none
+		sourceColumn: print_id
+
+	column run_key
+		dataType: string
+		lineageTag: 7b6638f4-a067-41d9-a2af-0bb67ce01add
+		summarizeBy: none
+		sourceColumn: run_key
+
+	partition fact_arc_event = entity
+		mode: directLake
+		source
+			entityName: fact_arc_event
+			expressionSource: DL_Lakehouse
+

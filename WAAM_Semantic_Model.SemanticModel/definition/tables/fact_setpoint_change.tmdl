@@ -1,0 +1,104 @@
+table fact_setpoint_change
+	lineageTag: 348a0f06-0ff1-46f0-9e4c-8be2a50af631
+	sourceLineageTag: [dbo].[fact_setpoint_change]
+
+	measure 'Operator Setpoint Changes' = CALCULATE(COUNTROWS(fact_setpoint_change), fact_setpoint_change[is_operator_tuning] = TRUE())
+		formatString: #,0
+		lineageTag: b013cae9-85e5-4801-bf91-d74c31fa57ec
+
+	column print_id
+		dataType: string
+		lineageTag: 4d29fe3a-b419-492e-96ac-19cb6e007592
+		summarizeBy: none
+		sourceColumn: print_id
+
+	column time_utc
+		dataType: dateTime
+		lineageTag: e6df7e1a-e4a2-4cd5-8cb7-0b44e74c5f57
+		summarizeBy: none
+		sourceColumn: time_utc
+
+	column signal
+		dataType: string
+		lineageTag: 8ac5ce1a-874d-4677-a3af-3ccbf83ba3b2
+		summarizeBy: none
+		sourceColumn: signal
+
+	column new_value
+		dataType: double
+		lineageTag: 051426d6-1c0d-4d8b-9665-9266ce0993aa
+		summarizeBy: sum
+		sourceColumn: new_value
+
+	column prev_value
+		dataType: double
+		lineageTag: 5dd164bc-d886-47cc-b921-e17d517d3ffd
+		summarizeBy: sum
+		sourceColumn: prev_value
+
+	column arc_voltage_before_V
+		dataType: double
+		lineageTag: 68af491b-b10d-47f3-810f-d7a9cf1f6e34
+		summarizeBy: sum
+		sourceColumn: arc_voltage_before_V
+
+	column arc_voltage_after_V
+		dataType: double
+		lineageTag: b849918a-5cd4-4131-8aad-b7047d9e934f
+		summarizeBy: sum
+		sourceColumn: arc_voltage_after_V
+
+	column print_run
+		dataType: int64
+		lineageTag: a10e319d-d046-429e-8e05-42686ca291ac
+		summarizeBy: sum
+		sourceColumn: print_run
+
+	column layer
+		dataType: int64
+		lineageTag: 6989fd90-20db-41bd-833c-8457623a4484
+		summarizeBy: sum
+		sourceColumn: layer
+
+	column task_state
+		dataType: int64
+		lineageTag: bda2035a-ac99-49d9-8d52-4037b198b278
+		summarizeBy: sum
+		sourceColumn: task_state
+
+	column is_welding
+		dataType: boolean
+		lineageTag: 18c0fe7c-f2de-4212-823e-f088f544acce
+		summarizeBy: none
+		sourceColumn: is_welding
+
+	column delta
+		dataType: double
+		lineageTag: 10703f5e-49dc-4fcf-acc2-81e0cc53628d
+		summarizeBy: sum
+		sourceColumn: delta
+
+	column is_operator_tuning
+		dataType: boolean
+		lineageTag: 41e81592-94ad-4af0-8eba-c20a82b9024c
+		summarizeBy: none
+		sourceColumn: is_operator_tuning
+
+	column arc_voltage_delta_V
+		dataType: double
+		lineageTag: 35f185a7-cfeb-4e1e-83e7-3a5be903b301
+		summarizeBy: sum
+		sourceColumn: arc_voltage_delta_V
+
+	column run_key
+		dataType: string
+		lineageTag: 6ef86619-43e4-4ce4-99a2-040df0a9d460
+		summarizeBy: none
+		sourceColumn: run_key
+
+	partition fact_setpoint_change = entity
+		mode: directLake
+		source
+			entityName: fact_setpoint_change
+			expressionSource: DL_Lakehouse
+

@@ -1,0 +1,16 @@
+table dim_layer
+	lineageTag: 0ed653c1-e066-4796-be7e-0017caba9e14
+	sourceLineageTag: [dbo].[dim_layer]
+
+	column layer
+		dataType: int64
+		lineageTag: 7f25c9e4-4eaf-41b5-bdf0-36f979f029cf
+		summarizeBy: sum
+		sourceColumn: layer
+
+	partition dim_layer = entity
+		mode: directLake
+		source
+			entityName: dim_layer
+			expressionSource: DL_Lakehouse
+

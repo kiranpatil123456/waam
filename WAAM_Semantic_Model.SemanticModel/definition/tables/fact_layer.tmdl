@@ -1,0 +1,310 @@
+table fact_layer
+	lineageTag: dfae2559-dd4c-427b-b601-1cf84344544a
+	sourceLineageTag: [dbo].[fact_layer]
+
+	measure 'Weld Time (s)' = SUM(fact_layer[weld_s])
+		formatString: #,0.0
+		lineageTag: 4a448f24-82c1-4bdc-afcb-dfd33edf6336
+
+	measure 'Run Time (s)' = SUM(fact_layer[run_s])
+		formatString: #,0.0
+		lineageTag: a3a8c9bd-aaa7-45e5-8027-cf99bc489296
+
+	measure 'Arc-on Ratio' = DIVIDE([Weld Time (s)], [Run Time (s)])
+		formatString: 0.0%
+		lineageTag: 3449478a-923e-4a7b-886c-63fbbf656984
+
+	measure 'Arc Starts' = SUM(fact_layer[n_arc_starts])
+		formatString: #,0
+		lineageTag: 8e629b6d-0908-46b2-9190-d873f72200db
+
+	measure 'Arc Start Failures' = SUM(fact_layer[n_arc_start_failures])
+		formatString: #,0
+		lineageTag: f8313c9c-0698-45b1-8393-d901fd3d020d
+
+	measure 'Arc Start Failure Rate' = DIVIDE([Arc Start Failures], [Arc Starts])
+		formatString: 0.0%
+		lineageTag: c30ff9bf-f3fb-4652-b6c5-ccc9f5ed067b
+
+	measure 'Heat Input (kJ/mm, approx)' = DIVIDE(SUM(fact_layer[energy_J]), SUM(fact_layer[dist_mm]) * 1000)
+		formatString: 0.000
+		lineageTag: 0ea47573-3228-4296-ab0d-e6f24f2fecdf
+
+	measure 'Mean Travel Speed (mm/s)' = DIVIDE(SUM(fact_layer[dist_mm]), [Weld Time (s)])
+		formatString: 0.0
+		lineageTag: 6a57dc41-a818-4a79-89cb-2a1f4f05caaa
+
+	measure 'Mean Power (W, approx)' = DIVIDE(SUM(fact_layer[energy_J]), [Weld Time (s)])
+		formatString: #,0
+		lineageTag: ed796211-e0fd-45cb-8c72-007be7517c89
+
+	measure 'Arc Voltage Std (V) avg layers' = AVERAGE(fact_layer[arc_voltage_std_V])
+		formatString: 0.00
+		lineageTag: 152db031-b6a0-4d16-b70f-5a4e8be7904f
+
+	measure 'Anomaly Candidate Layers' = CALCULATE(COUNTROWS(fact_layer), fact_layer[is_anomaly_candidate] = TRUE())
+		formatString: #,0
+		lineageTag: 726737b9-a45c-469f-9fd4-aea1a6aabc11
+
+	measure 'Layer Duration (s)' = SUM(fact_layer[layer_duration_s])
+		formatString: #,0
+		lineageTag: 431d1110-12c0-418c-8c56-00fb88deb9e3
+
+	column print_run
+		dataType: int64
+		lineageTag: 46bfa1cf-94e5-45b1-83d2-ea46be00450e
+		summarizeBy: sum
+		sourceColumn: print_run
+
+	column layer
+		dataType: int64
+		lineageTag: 5201c35b-b19e-45f1-9104-0428307d2652
+		summarizeBy: sum
+		sourceColumn: layer
+
+	column start_utc
+		dataType: dateTime
+		lineageTag: ac1b02cd-b881-4e61-bc40-0574b2073e0e
+		summarizeBy: none
+		sourceColumn: start_utc
+
+	column end_utc
+		dataType: dateTime
+		lineageTag: a91d52f1-9ba3-4a33-91ae-c8e3594350b5
+		summarizeBy: none
+		sourceColumn: end_utc
+
+	column n_rows
+		dataType: int64
+		lineageTag: 68583097-8351-414f-872e-6984805b625a
+		summarizeBy: sum
+		sourceColumn: n_rows
+
+	column run_s
+		dataType: double
+		lineageTag: b6042075-66a9-48e2-9866-693b964a6f62
+		summarizeBy: sum
+		sourceColumn: run_s
+
+	column weld_s
+		dataType: double
+		lineageTag: cbcdf937-fc29-4ffc-9249-29d89481497b
+		summarizeBy: sum
+		sourceColumn: weld_s
+
+	column dist_mm
+		dataType: double
+		lineageTag: 2eb590dc-38e5-4dce-a2d1-01c434691072
+		summarizeBy: sum
+		sourceColumn: dist_mm
+
+	column energy_J
+		dataType: double
+		lineageTag: a4094e65-f678-4494-9b30-7fbdadfa5a6a
+		summarizeBy: sum
+		sourceColumn: energy_J
+
+	column n_arc_starts
+		dataType: int64
+		lineageTag: 2196b368-8356-4572-b794-32fe46594f3a
+		summarizeBy: sum
+		sourceColumn: n_arc_starts
+
+	column n_arc_start_failures
+		dataType: int64
+		lineageTag: 5f9541f1-8e5f-4636-a016-ab2034c8eb55
+		summarizeBy: sum
+		sourceColumn: n_arc_start_failures
+
+	column z_start_mm
+		dataType: double
+		lineageTag: 293f114a-53d8-458c-944f-30ac280571df
+		summarizeBy: sum
+		sourceColumn: z_start_mm
+
+	column z_end_mm
+		dataType: double
+		lineageTag: 79fa7095-fe3b-44d5-978b-5d13d1a1b493
+		summarizeBy: sum
+		sourceColumn: z_end_mm
+
+	column z_correction_end_mm
+		dataType: double
+		lineageTag: 41faa2d6-4be7-49ea-9749-ffafcac56c59
+		summarizeBy: sum
+		sourceColumn: z_correction_end_mm
+
+	column z_correction_max_mm
+		dataType: double
+		lineageTag: 936443e8-7191-4b92-8226-61e628e23d00
+		summarizeBy: sum
+		sourceColumn: z_correction_max_mm
+
+	column avc_set_V_mean
+		dataType: double
+		lineageTag: ffd56e13-a4b3-4ac6-a6bf-a279d252b05f
+		summarizeBy: sum
+		sourceColumn: avc_set_V_mean
+
+	column current_peak_set_A
+		dataType: double
+		lineageTag: d9007e20-f98a-4e21-a6f3-4a8833b39bcf
+		summarizeBy: sum
+		sourceColumn: current_peak_set_A
+
+	column current_base_set_A
+		dataType: double
+		lineageTag: a8ff8481-a69d-4e78-a928-acb59e38aa00
+		summarizeBy: sum
+		sourceColumn: current_base_set_A
+
+	column pulse_freq_set_Hz
+		dataType: double
+		lineageTag: 5d63bcd4-bda4-4fd8-ab31-144e4ddc7c5f
+		summarizeBy: sum
+		sourceColumn: pulse_freq_set_Hz
+
+	column wire_feed_set_rpm
+		dataType: double
+		lineageTag: aab049ee-62f3-4b93-954f-6bbf9fdd8a02
+		summarizeBy: sum
+		sourceColumn: wire_feed_set_rpm
+
+	column wire_feed_zero_while_welding
+		dataType: boolean
+		lineageTag: db85d9d4-a638-4024-ad87-924f6e05b9c9
+		summarizeBy: none
+		sourceColumn: wire_feed_zero_while_welding
+
+	column has_welding
+		dataType: boolean
+		lineageTag: 092636d9-d7f9-495a-8a52-6de75a114ea0
+		summarizeBy: none
+		sourceColumn: has_welding
+
+	column v_p05
+		dataType: double
+		lineageTag: 0ec9c99d-43b3-4063-9333-9c2f547abe55
+		summarizeBy: sum
+		sourceColumn: v_p05
+
+	column v_p95
+		dataType: double
+		lineageTag: ed3b6e41-76b7-40ed-90fa-c2c37e0e1e2f
+		summarizeBy: sum
+		sourceColumn: v_p95
+
+	column arc_voltage_mean_V
+		dataType: double
+		lineageTag: e37e4956-b6d5-4fc4-be01-a50111fc1528
+		summarizeBy: sum
+		sourceColumn: arc_voltage_mean_V
+
+	column current_mean_A_approx
+		dataType: double
+		lineageTag: c4058624-83ce-4948-88aa-5c9c614e60ec
+		summarizeBy: sum
+		sourceColumn: current_mean_A_approx
+
+	column speed_mean_mm_s
+		dataType: double
+		lineageTag: 506beb16-dfa3-46a3-b964-ba41089069da
+		summarizeBy: sum
+		sourceColumn: speed_mean_mm_s
+
+	column abs_dev_from_avc_set_V
+		dataType: double
+		lineageTag: f7d82cf9-72a7-462b-aba9-66b659fd5c71
+		summarizeBy: sum
+		sourceColumn: abs_dev_from_avc_set_V
+
+	column arc_on_ratio
+		dataType: double
+		lineageTag: 5ac7e82c-a868-4cc3-9ad4-362a33dca93a
+		summarizeBy: sum
+		sourceColumn: arc_on_ratio
+
+	column heat_input_kJ_per_mm_approx
+		dataType: double
+		lineageTag: 22f981da-0859-4693-ba79-6461e6e436f9
+		summarizeBy: sum
+		sourceColumn: heat_input_kJ_per_mm_approx
+
+	column z_delta_mm
+		dataType: double
+		lineageTag: 5453e558-d7c8-4e21-b1cd-480d1c308f69
+		summarizeBy: sum
+		sourceColumn: z_delta_mm
+
+	column layer_duration_s
+		dataType: double
+		lineageTag: a938ce2b-5191-420b-8785-133ac398df28
+		summarizeBy: sum
+		sourceColumn: layer_duration_s
+
+	column arc_voltage_std_V
+		dataType: double
+		lineageTag: 2892144d-fd68-435b-aaf7-23e3b78e15ac
+		summarizeBy: sum
+		sourceColumn: arc_voltage_std_V
+
+	column power_mean_W_approx
+		dataType: double
+		lineageTag: d2bc6d9f-f8e3-44b3-9d77-1826e18353fa
+		summarizeBy: sum
+		sourceColumn: power_mean_W_approx
+
+	column gap_before_s
+		dataType: double
+		lineageTag: 3941edb2-4259-4689-b95f-f2303ee1b41c
+		summarizeBy: sum
+		sourceColumn: gap_before_s
+
+	column z_voltage_std
+		dataType: double
+		lineageTag: 50a1809b-117c-4650-af10-93a28749413d
+		summarizeBy: sum
+		sourceColumn: z_voltage_std
+
+	column z_speed_mean
+		dataType: double
+		lineageTag: 2de4c0c4-b5ba-4ea0-8cea-6b5a598004dd
+		summarizeBy: sum
+		sourceColumn: z_speed_mean
+
+	column z_heat_input
+		dataType: double
+		lineageTag: f5837393-f176-4a8a-bb4d-2221d89d2425
+		summarizeBy: sum
+		sourceColumn: z_heat_input
+
+	column is_anomaly_candidate
+		dataType: boolean
+		lineageTag: 7e9a2817-a9dd-450e-a4c6-3ad269ec65c4
+		summarizeBy: none
+		sourceColumn: is_anomaly_candidate
+
+	column print_id
+		dataType: string
+		lineageTag: 1b8553da-074c-480f-bdc0-e8dc6ecf2a70
+		summarizeBy: none
+		sourceColumn: print_id
+
+	column run_key
+		dataType: string
+		lineageTag: cb7f6ea8-01a6-4b01-84f4-ce6a5ace3145
+		summarizeBy: none
+		sourceColumn: run_key
+
+	column kpi_note
+		dataType: string
+		lineageTag: aa86a914-3cb7-40c6-b34e-9da7ec881304
+		summarizeBy: none
+		sourceColumn: kpi_note
+
+	partition fact_layer = entity
+		mode: directLake
+		source
+			entityName: fact_layer
+			expressionSource: DL_Lakehouse
+

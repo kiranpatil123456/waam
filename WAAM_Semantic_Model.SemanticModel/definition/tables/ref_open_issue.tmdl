@@ -1,0 +1,40 @@
+table ref_open_issue
+	lineageTag: d70c144c-b05c-40ff-a55f-469b3e4acc21
+	sourceLineageTag: [dbo].[ref_open_issue]
+
+	column issue_id
+		dataType: string
+		lineageTag: 55ebfce0-3877-44ba-a4f2-21ea14b77c02
+		summarizeBy: none
+		sourceColumn: issue_id
+
+	column subject
+		dataType: string
+		lineageTag: 5253ec5a-ce87-4841-b5ef-6a35c2b05358
+		summarizeBy: none
+		sourceColumn: subject
+
+	column description
+		dataType: string
+		lineageTag: 642e6f9a-6914-4eed-999d-2e11ea4b32fe
+		summarizeBy: none
+		sourceColumn: description
+
+	column handling
+		dataType: string
+		lineageTag: c5edfe92-4d67-4c91-9891-56f6ca6c25cd
+		summarizeBy: none
+		sourceColumn: handling
+
+	column status
+		dataType: string
+		lineageTag: 4826f045-79e9-429f-b6df-2597ddc9fb4c
+		summarizeBy: none
+		sourceColumn: status
+
+	partition ref_open_issue = entity
+		mode: directLake
+		source
+			entityName: ref_open_issue
+			expressionSource: DL_Lakehouse
+

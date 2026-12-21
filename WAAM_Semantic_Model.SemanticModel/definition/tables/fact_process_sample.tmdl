@@ -1,0 +1,172 @@
+table fact_process_sample
+	lineageTag: 52cf3fb8-da74-4d8d-abfa-701941c8a328
+	sourceLineageTag: [dbo].[fact_process_sample]
+
+	column print_id
+		dataType: string
+		lineageTag: 0d60ca31-cbb1-4f45-915c-31b6057a5df4
+		summarizeBy: none
+		sourceColumn: print_id
+
+	column time_utc
+		dataType: dateTime
+		lineageTag: 4a2ff3dd-b512-42a1-a45c-8733ddec1097
+		summarizeBy: none
+		sourceColumn: time_utc
+
+	column t_window_s
+		dataType: double
+		lineageTag: 8d5b574c-1164-413a-8482-650c67513ef6
+		summarizeBy: sum
+		sourceColumn: t_window_s
+
+	column print_run
+		dataType: int64
+		lineageTag: 8dc1800c-bd5e-4e90-8d36-2c7bad31279a
+		summarizeBy: sum
+		sourceColumn: print_run
+
+	column layer
+		dataType: int64
+		lineageTag: 6effd556-bc5f-423e-b53e-92e1ac353a1b
+		summarizeBy: sum
+		sourceColumn: layer
+
+	column task_state
+		dataType: int64
+		lineageTag: cab21dc8-2f76-47f9-975a-7e3059f99c78
+		summarizeBy: sum
+		sourceColumn: task_state
+
+	column arc_state_code
+		dataType: int64
+		lineageTag: dea0dd12-5a45-4d10-a0fe-7c3f8d9f318f
+		summarizeBy: sum
+		sourceColumn: arc_state_code
+
+	column arc_phase
+		dataType: string
+		lineageTag: e236996f-99f2-4033-a30b-d61c9a0bfb91
+		summarizeBy: none
+		sourceColumn: arc_phase
+
+	column is_welding
+		dataType: boolean
+		lineageTag: e44a8c82-1ea2-4e17-81c1-67c714596887
+		summarizeBy: none
+		sourceColumn: is_welding
+
+	column arc_voltage_V
+		dataType: double
+		lineageTag: a904b30e-169f-4a79-87ee-a3b65c740fb8
+		summarizeBy: sum
+		sourceColumn: arc_voltage_V
+
+	column current_A
+		dataType: double
+		lineageTag: ef027c15-45e1-4ac6-bed9-4ac5016ac4de
+		summarizeBy: sum
+		sourceColumn: current_A
+
+	column tcp_x_mm
+		dataType: double
+		lineageTag: e6d5429d-c900-44de-b601-75dba7792fe6
+		summarizeBy: sum
+		sourceColumn: tcp_x_mm
+
+	column tcp_y_mm
+		dataType: double
+		lineageTag: d5062a5e-b314-4300-990d-f1b6cbc61d82
+		summarizeBy: sum
+		sourceColumn: tcp_y_mm
+
+	column tcp_z_mm
+		dataType: double
+		lineageTag: bffa3849-79e3-42cd-ba97-e6aed4db0897
+		summarizeBy: sum
+		sourceColumn: tcp_z_mm
+
+	column tcp_speed
+		dataType: double
+		lineageTag: 34c8836b-1c17-4f3a-b559-ed8c6b29806f
+		summarizeBy: sum
+		sourceColumn: tcp_speed
+
+	column z_correction_mm
+		dataType: double
+		lineageTag: fff9b5c7-ced3-4e5a-b227-576ec71754c1
+		summarizeBy: sum
+		sourceColumn: z_correction_mm
+
+	column current_peak_set_A
+		dataType: double
+		lineageTag: d23b75e5-7360-4249-86bf-0b3cb57706c4
+		summarizeBy: sum
+		sourceColumn: current_peak_set_A
+
+	column current_base_set_A
+		dataType: double
+		lineageTag: 2c24716c-f5a6-4762-96dc-5ed4fd67d7ff
+		summarizeBy: sum
+		sourceColumn: current_base_set_A
+
+	column pulse_freq_set_Hz
+		dataType: double
+		lineageTag: 8671897c-26eb-432f-a218-4d4473c33350
+		summarizeBy: sum
+		sourceColumn: pulse_freq_set_Hz
+
+	column avc_voltage_set_V
+		dataType: double
+		lineageTag: 362e3cc8-c46c-42b3-849a-8597821f6399
+		summarizeBy: sum
+		sourceColumn: avc_voltage_set_V
+
+	column wire_feed_set_rpm
+		dataType: double
+		lineageTag: 48e72577-194f-485d-b3a2-0d57d39682d1
+		summarizeBy: sum
+		sourceColumn: wire_feed_set_rpm
+
+	column dur_s
+		dataType: double
+		lineageTag: 89f74947-ded9-4b50-b0b8-2a162b704543
+		summarizeBy: sum
+		sourceColumn: dur_s
+
+	column power_W
+		dataType: double
+		lineageTag: 9208cbc4-b5b4-4e8e-9aa8-8a54b2ca6b94
+		summarizeBy: sum
+		sourceColumn: power_W
+
+	column time_local
+		dataType: dateTime
+		lineageTag: 0b73f750-0d37-4767-8116-ab9e76af8fde
+		summarizeBy: none
+		sourceColumn: time_local
+
+	column date_utc
+		dataType: dateTime
+		lineageTag: 7f5ac189-ff1e-4772-ac17-a169794c7871
+		summarizeBy: none
+		sourceColumn: date_utc
+
+	column is_undocumented_arc_state
+		dataType: boolean
+		lineageTag: cb0cf096-a4d8-41b9-800f-a60d21179887
+		summarizeBy: none
+		sourceColumn: is_undocumented_arc_state
+
+	column run_key
+		dataType: string
+		lineageTag: 1504655a-4da6-41b0-831b-0f1dbb87281e
+		summarizeBy: none
+		sourceColumn: run_key
+
+	partition fact_process_sample = entity
+		mode: directLake
+		source
+			entityName: fact_process_sample
+			expressionSource: DL_Lakehouse
+

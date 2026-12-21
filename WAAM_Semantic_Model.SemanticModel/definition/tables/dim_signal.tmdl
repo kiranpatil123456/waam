@@ -1,0 +1,64 @@
+table dim_signal
+	lineageTag: 3f585606-a9ee-450e-8389-6e3b04f74bd1
+	sourceLineageTag: [dbo].[dim_signal]
+
+	column signal_key
+		dataType: string
+		lineageTag: ce28c218-6b12-40ac-a8b1-7362296bcedf
+		summarizeBy: none
+		sourceColumn: signal_key
+
+	column measurement
+		dataType: string
+		lineageTag: d18d1b9f-aa43-4fa9-8df3-a031cf279b51
+		summarizeBy: none
+		sourceColumn: measurement
+
+	column unit
+		dataType: string
+		lineageTag: 604790a7-1776-41bb-a37b-4325fb660585
+		summarizeBy: none
+		sourceColumn: unit
+
+	column meaning
+		dataType: string
+		lineageTag: 810b2043-8326-47d7-8d35-9c26c7c3a80e
+		summarizeBy: none
+		sourceColumn: meaning
+
+	column cleaned_column
+		dataType: string
+		lineageTag: 1f59ce55-1dc3-4f4f-84ca-d07316316b2b
+		summarizeBy: none
+		sourceColumn: cleaned_column
+
+	column note
+		dataType: string
+		lineageTag: f78649e5-d0fa-4a1a-91a4-26f75a2a4f42
+		summarizeBy: none
+		sourceColumn: note
+
+	column meaning_unconfirmed
+		dataType: boolean
+		lineageTag: 8a649b9a-b4c0-4e86-ab3f-b3cca70fa5b5
+		summarizeBy: none
+		sourceColumn: meaning_unconfirmed
+
+	column is_setpoint_echo
+		dataType: boolean
+		lineageTag: 75e140f1-02b9-40bb-ac83-8cc25a563275
+		summarizeBy: none
+		sourceColumn: is_setpoint_echo
+
+	column allowed_in_kpis
+		dataType: boolean
+		lineageTag: c27c04fc-1066-42ce-a7ec-7ff9e41335dc
+		summarizeBy: none
+		sourceColumn: allowed_in_kpis
+
+	partition dim_signal = entity
+		mode: directLake
+		source
+			entityName: dim_signal
+			expressionSource: DL_Lakehouse
+

@@ -1,0 +1,34 @@
+table dim_date
+	lineageTag: 977b0878-92e0-40ec-9906-3033ef33497f
+	sourceLineageTag: [dbo].[dim_date]
+
+	column date_utc
+		dataType: dateTime
+		lineageTag: d23e6d87-d981-4004-a7cb-b414de270b29
+		summarizeBy: none
+		sourceColumn: date_utc
+
+	column year
+		dataType: int64
+		lineageTag: f421701d-6b4b-47f6-9cee-51bd694ba622
+		summarizeBy: sum
+		sourceColumn: year
+
+	column month
+		dataType: string
+		lineageTag: 15474a5f-8b92-4bf3-acc3-57b59ceb2d73
+		summarizeBy: none
+		sourceColumn: month
+
+	column date_label
+		dataType: string
+		lineageTag: fce6c834-d7b2-4cfe-ada3-b4eca22abdac
+		summarizeBy: none
+		sourceColumn: date_label
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			expressionSource: DL_Lakehouse
+

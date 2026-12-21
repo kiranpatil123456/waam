@@ -1,0 +1,82 @@
+table dim_run
+	lineageTag: 2b6fc440-c8a0-4025-869b-003019d77f8b
+	sourceLineageTag: [dbo].[dim_run]
+
+	column print_run
+		dataType: int64
+		lineageTag: 1e1f2c3d-b04f-4cb4-8d34-1cf47fe8214f
+		summarizeBy: sum
+		sourceColumn: print_run
+
+	column run_start_utc
+		dataType: dateTime
+		lineageTag: 59bd2d52-deda-472d-8f49-234a9cc8864e
+		summarizeBy: none
+		sourceColumn: run_start_utc
+
+	column run_end_utc
+		dataType: dateTime
+		lineageTag: edde346e-5141-4955-a3bd-628b49158666
+		summarizeBy: none
+		sourceColumn: run_end_utc
+
+	column source
+		dataType: string
+		lineageTag: 8cfe73c4-a05b-4e04-bc4e-82ec869087f5
+		summarizeBy: none
+		sourceColumn: source
+
+	column print_id
+		dataType: string
+		lineageTag: 4adad8e3-692a-4e32-8ad6-b624d50348ee
+		summarizeBy: none
+		sourceColumn: print_id
+
+	column overlaps_previous
+		dataType: boolean
+		lineageTag: 4abda65e-715a-4367-9fe0-242217fb0b64
+		summarizeBy: none
+		sourceColumn: overlaps_previous
+
+	column first_layer
+		dataType: int64
+		lineageTag: 47f122b2-7953-46c6-86b2-8893070d273d
+		summarizeBy: sum
+		sourceColumn: first_layer
+
+	column last_layer
+		dataType: int64
+		lineageTag: 0aa6fd8a-a201-4103-a4f3-269df2110668
+		summarizeBy: sum
+		sourceColumn: last_layer
+
+	column weld_s
+		dataType: double
+		lineageTag: f718b12d-e5e7-4796-b55c-22e4a01c9c3a
+		summarizeBy: sum
+		sourceColumn: weld_s
+
+	column duration_s
+		dataType: double
+		lineageTag: 1b54d3b1-18cb-45eb-80bb-7a0fa1dc1f63
+		summarizeBy: sum
+		sourceColumn: duration_s
+
+	column window_is_derived_from_signals
+		dataType: boolean
+		lineageTag: 00ac2172-4194-4680-873c-312bd23f799f
+		summarizeBy: none
+		sourceColumn: window_is_derived_from_signals
+
+	column run_key
+		dataType: string
+		lineageTag: 4efed40b-1032-4bad-b2d9-c05f96cf778b
+		summarizeBy: none
+		sourceColumn: run_key
+
+	partition dim_run = entity
+		mode: directLake
+		source
+			entityName: dim_run
+			expressionSource: DL_Lakehouse
+

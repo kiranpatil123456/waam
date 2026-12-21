@@ -1,0 +1,64 @@
+table dq_quarantine
+	lineageTag: 446b4597-6a94-46a1-8aea-a0270fd2a6dc
+	sourceLineageTag: [dbo].[dq_quarantine]
+
+	column print_id
+		dataType: string
+		lineageTag: bcedc923-524c-4ff8-a1f8-fd4669219f17
+		summarizeBy: none
+		sourceColumn: print_id
+
+	column rule_id
+		dataType: string
+		lineageTag: 80b1ea7d-ace4-4637-997d-65f5097eda3e
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column time_utc
+		dataType: dateTime
+		lineageTag: a2859db5-8350-4d63-90e2-10c5e7319b0d
+		summarizeBy: none
+		sourceColumn: time_utc
+
+	column print_run
+		dataType: int64
+		lineageTag: adf6528f-db86-4af9-a887-7247820ecf01
+		summarizeBy: sum
+		sourceColumn: print_run
+
+	column layer
+		dataType: int64
+		lineageTag: 6383a6a1-a0eb-4794-8e35-b43209b930e9
+		summarizeBy: sum
+		sourceColumn: layer
+
+	column task_state
+		dataType: int64
+		lineageTag: 9cd735c9-3669-4b73-8016-67013c715349
+		summarizeBy: sum
+		sourceColumn: task_state
+
+	column arc_state_code
+		dataType: int64
+		lineageTag: 2890bd8d-b19b-48ac-a3b0-1961a66c7c27
+		summarizeBy: sum
+		sourceColumn: arc_state_code
+
+	column reason
+		dataType: string
+		lineageTag: b3a1ced7-983e-442b-ab2e-0543cc3759fd
+		summarizeBy: none
+		sourceColumn: reason
+
+	column run_ts
+		dataType: dateTime
+		lineageTag: 4ae1df2c-14b9-41ed-b180-17327d4b57ce
+		summarizeBy: none
+		sourceColumn: run_ts
+
+	partition dq_quarantine = entity
+		mode: directLake
+		source
+			entityName: dq_quarantine
+			expressionSource: DL_Lakehouse
+

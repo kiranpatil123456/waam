@@ -1,0 +1,7 @@
+expression DL_Lakehouse =
+		let
+			Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/d6c11d4d-ca63-4e23-9d44-100d3ebd9eaa/2f812bad-3410-4219-8c44-ae93ab648fd9")
+		in
+			Source
+	lineageTag: 96951781-e854-4c6a-ae92-0c0ab94443d4
+
