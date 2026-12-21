@@ -14,12 +14,10 @@
 
 # # nb_00 – Bootstrap sample data
 # Copies the sample print (raw.csv, cleaned.csv, data dictionary) into the Lakehouse **Files/landing/** folder.
-#
 # **Why this notebook exists:** Fabric Git integration syncs *items* (Lakehouse, notebooks, ...), not the *data inside* a Lakehouse.
 # Run this once after the first sync. Two ways to supply the files:
 # 1. Set `GITHUB_RAW_BASE` below (public repo: `https://raw.githubusercontent.com/<org>/<repo>/<branch>`; private repo: also set `GITHUB_TOKEN` from a secret).
 # 2. Or upload `data/sample/*` and `reference/signal_dictionary.csv` by hand into `Files/landing/` (Lakehouse explorer → Upload) and leave `GITHUB_RAW_BASE` empty.
-#
 # Re-running is safe: existing files are skipped unless `FORCE = True`.
 
 # PARAMETERS CELL ********************

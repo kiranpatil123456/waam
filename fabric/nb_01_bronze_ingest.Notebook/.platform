@@ -3,7 +3,7 @@
   "metadata": {
     "type": "Notebook",
     "displayName": "nb_01_bronze_ingest",
-    "description": "nb_01 \u2013 Bronze ingest"
+    "description": "nb_01 – Bronze ingest"
   },
   "config": {
     "version": "2.0",

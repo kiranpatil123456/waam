@@ -16,7 +16,6 @@
 # Loads the InfluxDB export (long format) into **bronze_signal_raw** *as exported* (only the timestamp and value are typed) and the
 # signal dictionary into **bronze_ref_signal_dictionary**. Uses a Delta **MERGE** on (print_id, _time, _measurement, _field), so
 # loading the same export twice adds nothing (idempotent).
-#
 # Optional: PostgreSQL tables (print_run, layers, ...). **Preferred in production:** Fabric *mirroring* of PostgreSQL (zero pipeline CU).
 # The block at the bottom is a small incremental-copy fallback and is **untested template code** (needs network access to the DB).
 
@@ -29,6 +28,17 @@ PG_ENABLED = False
 PG_HOST = ""; PG_DB = ""; PG_USER = ""
 PG_PASSWORD_SECRET = ("https://<your-vault>.vault.azure.net/", "pg-password")   # (vault url, secret name)
 PG_TABLES = {"print_run": "updated_at"}     # table -> watermark column
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "jupyter_python"
+# META }
+
+# CELL ********************
+
+%pip install -U deltalake polars
 
 # METADATA ********************
 

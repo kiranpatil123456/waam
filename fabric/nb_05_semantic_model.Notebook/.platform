@@ -3,7 +3,7 @@
   "metadata": {
     "type": "Notebook",
     "displayName": "nb_05_semantic_model",
-    "description": "nb_05 \u2013 Direct Lake semantic model (optional, VERIFY on first run)"
+    "description": "nb_05 – Direct Lake semantic model (optional, VERIFY on first run)"
   },
   "config": {
     "version": "2.0",

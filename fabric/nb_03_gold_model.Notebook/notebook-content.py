@@ -20,10 +20,20 @@
 # | `fact_arc_event` | one row per continuous welding episode |
 # | `fact_setpoint_change` | one row per real operator setpoint change + process response 30 s before/after |
 # | `dim_run`, `dim_layer`, `dim_signal`, `dim_arc_state`, `dim_date` | dimensions |
-#
 # **KPI caveat (applies to every current/power/heat-input KPI):** `current_A` is sampled at ~5 Hz from a 25 Hz pulsed waveform. It is *not* a true mean, RMS or peak.
 # Power and heat input are therefore **approximate indicators** for comparing layers, not calibrated process values.
 # All averages are **time-weighted** (weight = `dur_s`) because the data is logged on change.
+
+# CELL ********************
+
+%pip install -U deltalake polars
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "jupyter_python"
+# META }
 
 # PARAMETERS CELL ********************
 

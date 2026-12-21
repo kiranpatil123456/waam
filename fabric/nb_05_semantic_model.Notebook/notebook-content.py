@@ -15,7 +15,6 @@
 # # nb_05 – Direct Lake semantic model (optional, VERIFY on first run)
 # Creates (or overwrites) the semantic model **WAAM_Semantic_Model** on the Gold tables in **Direct Lake** mode, adds relationships and the DAX measures.
 # Direct Lake = no data import and no refresh cost: the model reads the Delta files in OneLake directly.
-#
 # Uses the open-source `semantic-link-labs` package (installed below). **This notebook is the least portable part of the repo** - it relies on
 # `sempy_labs` APIs that change between releases; if a call fails, build the model manually from `docs/DEPLOYMENT.md` §6 (5 minutes) – everything upstream is unaffected.
 
@@ -34,7 +33,7 @@ OVERWRITE = True
 
 # CELL ********************
 
-# MAGIC %pip install -q semantic-link-labs
+%pip install -q semantic-link-labs 
 
 # METADATA ********************
 
@@ -49,12 +48,20 @@ import sempy.fabric as fabric
 import sempy_labs as labs
 from sempy_labs.directlake import generate_direct_lake_semantic_model
 from sempy_labs.tom import connect_semantic_model
+import inspect
 
 TABLES = ["fact_process_sample", "fact_layer", "fact_arc_event", "fact_setpoint_change",
           "dim_run", "dim_layer", "dim_signal", "dim_arc_state", "dim_date", "dq_result", "dq_quarantine", "ref_open_issue"]
 workspace = fabric.resolve_workspace_name()
-generate_direct_lake_semantic_model(dataset=MODEL_NAME, lakehouse_tables=TABLES, workspace=workspace,
-                                    lakehouse=LAKEHOUSE_NAME, overwrite=OVERWRITE, refresh=False)
+
+_sig = inspect.signature(generate_direct_lake_semantic_model)
+print("installed signature:", _sig)
+_kw = {"dataset": MODEL_NAME, "workspace": workspace, "overwrite": OVERWRITE, "refresh": False}
+_kw["tables" if "tables" in _sig.parameters else "lakehouse_tables"] = TABLES
+_kw["source" if "source" in _sig.parameters else "lakehouse"] = LAKEHOUSE_NAME
+if "source_type" in _sig.parameters: _kw["source_type"] = "Lakehouse"
+generate_direct_lake_semantic_model(**{k: v for k, v in _kw.items() if k in _sig.parameters})
+print("model created:", MODEL_NAME)
 
 # METADATA ********************
 

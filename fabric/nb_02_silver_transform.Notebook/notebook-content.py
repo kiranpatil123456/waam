@@ -14,15 +14,24 @@
 
 # # nb_02 – Silver transform
 # Bronze → clean, typed, linked tables:
-#
 # | Table | Content |
 # |---|---|
 # | `silver_signal_long` | every signal (48 fields), typed, de-duplicated, signed-int16 fixed, English names |
 # | `silver_signal_wide` | the 15 core signals on one timeline, **one row per change, value held until next row** (same definition as `cleaned.csv`) + `print_run`, `arc_phase`, `is_welding` |
 # | `silver_print_run` | run windows `[start, end)` – from PostgreSQL if present, otherwise derived from robot `Task_State` |
 # | `silver_setpoint_event` | operator-dashboard (`process_control_ui`) events with `is_change` (de-duplicates the "Start re-sends all setpoints" noise) |
-#
 # Logged-on-change data is **never averaged row-wise**: states are rebuilt by forward fill, and every row carries the duration it holds (`dur_s`, in Gold).
+
+# CELL ********************
+
+%pip install -U deltalake polars
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "jupyter_python"
+# META }
 
 # PARAMETERS CELL ********************
 

@@ -16,8 +16,18 @@
 # Runs the rule set against Silver, writes **dq_result** (one row per rule per run of this notebook), **dq_quarantine** (row-level register of rows
 # that violate a *quarantine* rule – they stay in the facts but are flagged, because dropping a state row would corrupt the durations of the rows around it),
 # plus the reference tables **ref_dq_rule** and **ref_open_issue** (questions to confirm with the customer).
-#
 # If the provided `cleaned.csv` is in `Files/landing`, rule **R14** reconciles the pipeline output against it row by row and value by value.
+
+# CELL ********************
+
+%pip install -U deltalake polars
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "jupyter_python"
+# META }
 
 # PARAMETERS CELL ********************
 
