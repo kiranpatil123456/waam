@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "244558bfa1e2147710c7",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 302.84536082474227,
+    "z": 4,
+    "height": 368.16494845360825,
+    "width": 1262.8453608247421,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "areaChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_layer"
+                    }
+                  },
+                  "Property": "layer"
+                }
+              },
+              "queryRef": "dim_layer.layer",
+              "nativeQueryRef": "Sum of layer",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Heat Input (kJ/mm, approx)"
+                }
+              },
+              "queryRef": "fact_layer.Heat Input (kJ/mm, approx)",
+              "nativeQueryRef": "Heat Input (kJ/mm, approx)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_layer"
+                  }
+                },
+                "Property": "Heat Input (kJ/mm, approx)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Heat input by layer (kJ/mm, approx)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d244acf716306b3ab7ae",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Heat Input (kJ/mm, approx)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7bd8e6746ad094c6a112",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_layer"
+              }
+            },
+            "Property": "layer"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "92859bb8e80026b1220c",
+  "position": {
+    "x": 1272.7422680412369,
+    "y": 540.37113402061857,
+    "z": 3,
+    "height": 540.37113402061857,
+    "width": 637.360824742268,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_layer"
+                    }
+                  },
+                  "Property": "layer"
+                }
+              },
+              "queryRef": "dim_layer.layer",
+              "nativeQueryRef": "layer",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Layer Duration (s)"
+                }
+              },
+              "queryRef": "fact_layer.Layer Duration (s)",
+              "nativeQueryRef": "Layer Duration (s)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_layer"
+                  }
+                },
+                "Property": "Layer Duration (s)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "27c28e2eadb4489253e9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_layer"
+              }
+            },
+            "Property": "layer"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ade6c14a00134dae2e95",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Layer Duration (s)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

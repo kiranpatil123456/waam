@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "WAAM_Executive_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6cdad2ea-afca-a662-4810-e425c60cb4ba"
+  }
+}

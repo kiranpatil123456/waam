@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "d2f2426deae030785e48",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 290.96907216494844,
+    "z": 1,
+    "height": 789.77319587628858,
+    "width": 1910.103092783505,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_open_issue"
+                    }
+                  },
+                  "Property": "issue_id"
+                }
+              },
+              "queryRef": "ref_open_issue.issue_id",
+              "nativeQueryRef": "issue_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_open_issue"
+                    }
+                  },
+                  "Property": "subject"
+                }
+              },
+              "queryRef": "ref_open_issue.subject",
+              "nativeQueryRef": "subject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_open_issue"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "ref_open_issue.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_open_issue"
+                    }
+                  },
+                  "Property": "handling"
+                }
+              },
+              "queryRef": "ref_open_issue.handling",
+              "nativeQueryRef": "handling"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "27ea48a795a5263d5b34",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ref_open_issue"
+              }
+            },
+            "Property": "issue_id"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "db8a4e6d00240d13e66d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ref_open_issue"
+              }
+            },
+            "Property": "subject"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e8523674901811b2a88b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ref_open_issue"
+              }
+            },
+            "Property": "status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "df8caa3e68a1c838a2a0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ref_open_issue"
+              }
+            },
+            "Property": "handling"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

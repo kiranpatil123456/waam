@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "13ce8b6e967b2e7d0997",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 0,
+    "z": 0,
+    "height": 1080.7422680412371,
+    "width": 950.10309278350508,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "run_key"
+                }
+              },
+              "queryRef": "fact_layer.run_key",
+              "nativeQueryRef": "run_key",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Arc Start Failures"
+                }
+              },
+              "queryRef": "fact_layer.Arc Start Failures",
+              "nativeQueryRef": "Arc Start Failures"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_layer"
+                  }
+                },
+                "Property": "Arc Start Failures"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "20d27fa47c4c718e7bb1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Arc Start Failures"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d8cbe6d5a2c49383d1b5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "run_key"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

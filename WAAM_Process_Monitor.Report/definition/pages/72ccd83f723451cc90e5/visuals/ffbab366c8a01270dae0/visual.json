@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "ffbab366c8a01270dae0",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 0,
+    "z": 0,
+    "height": 540.37113402061857,
+    "width": 950.10309278350508,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_layer"
+                    }
+                  },
+                  "Property": "layer"
+                }
+              },
+              "queryRef": "dim_layer.layer",
+              "nativeQueryRef": "layer",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Heat Input (kJ/mm, approx)"
+                }
+              },
+              "queryRef": "fact_layer.Heat Input (kJ/mm, approx)",
+              "nativeQueryRef": "Heat Input (kJ/mm, approx)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_layer"
+                  }
+                },
+                "Property": "Heat Input (kJ/mm, approx)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "20c155f87cba91a9e8e4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Heat Input (kJ/mm, approx)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "823cd4ac9250a5b6335c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_layer"
+              }
+            },
+            "Property": "layer"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

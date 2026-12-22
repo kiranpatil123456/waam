@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "673a00e61e5cda0bc7e4",
+  "position": {
+    "x": 1272.7422680412369,
+    "y": 694.76288659793806,
+    "z": 3,
+    "height": 385.97938144329896,
+    "width": 647.25773195876286,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_setpoint_change"
+                    }
+                  },
+                  "Property": "signal"
+                }
+              },
+              "queryRef": "fact_setpoint_change.signal",
+              "nativeQueryRef": "signal",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_setpoint_change"
+                    }
+                  },
+                  "Property": "Operator Setpoint Changes"
+                }
+              },
+              "queryRef": "fact_setpoint_change.Operator Setpoint Changes",
+              "nativeQueryRef": "Operator Setpoint Changes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_setpoint_change"
+                  }
+                },
+                "Property": "Operator Setpoint Changes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 9,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Setpoint changes by signal'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1d156822051948764d07",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_setpoint_change"
+              }
+            },
+            "Property": "signal"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2a93b6106259b10a6069",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_setpoint_change"
+              }
+            },
+            "Property": "Operator Setpoint Changes"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

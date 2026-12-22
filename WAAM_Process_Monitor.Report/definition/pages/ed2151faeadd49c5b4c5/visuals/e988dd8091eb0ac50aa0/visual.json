@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "e988dd8091eb0ac50aa0",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 0,
+    "z": 0,
+    "height": 281.07216494845358,
+    "width": 1910.103092783505,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_result"
+                    }
+                  },
+                  "Property": "DQ Failed Rules"
+                }
+              },
+              "queryRef": "dq_result.DQ Failed Rules",
+              "nativeQueryRef": "DQ Failed Rules"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_result"
+                    }
+                  },
+                  "Property": "DQ Warnings"
+                }
+              },
+              "queryRef": "dq_result.DQ Warnings",
+              "nativeQueryRef": "DQ Warnings"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7c1e3223eccb7889540e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dq_result"
+              }
+            },
+            "Property": "DQ Failed Rules"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4475b6830ae66855289c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dq_result"
+              }
+            },
+            "Property": "DQ Warnings"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

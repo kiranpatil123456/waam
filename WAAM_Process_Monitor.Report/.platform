@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "WAAM_Process_Monitor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a2bf0375-8379-9587-41d6-da11f9258399"
+  }
+}

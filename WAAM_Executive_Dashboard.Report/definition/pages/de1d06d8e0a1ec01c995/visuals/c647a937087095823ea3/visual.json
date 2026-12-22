@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "c647a937087095823ea3",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 694.76288659793806,
+    "z": 2,
+    "height": 385.97938144329896,
+    "width": 1262.8453608247421,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_run"
+                    }
+                  },
+                  "Property": "run_key"
+                }
+              },
+              "queryRef": "dim_run.run_key",
+              "nativeQueryRef": "run_key",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Weld Time (s)"
+                }
+              },
+              "queryRef": "fact_layer.Weld Time (s)",
+              "nativeQueryRef": "Weld Time (s)"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Run Time (s)"
+                }
+              },
+              "queryRef": "fact_layer.Run Time (s)",
+              "nativeQueryRef": "Run Time (s)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_layer"
+                  }
+                },
+                "Property": "Weld Time (s)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_layer.Run Time (s)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Weld time vs run time by run'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "351bcee058064251065b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_run"
+              }
+            },
+            "Property": "run_key"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7f92293058ae68c03e7a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Weld Time (s)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a2701af707aeb9287241",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Run Time (s)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

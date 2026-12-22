@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "4a98867b061d535abb73",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 0,
+    "z": 0,
+    "height": 384,
+    "width": 1910.103092783505,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Arc Starts"
+                }
+              },
+              "queryRef": "fact_layer.Arc Starts",
+              "nativeQueryRef": "Arc Starts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Arc-on Ratio"
+                }
+              },
+              "queryRef": "fact_layer.Arc-on Ratio",
+              "nativeQueryRef": "Arc-on Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Arc Start Failure Rate"
+                }
+              },
+              "queryRef": "fact_layer.Arc Start Failure Rate",
+              "nativeQueryRef": "Arc Start Failure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Run Time (s)"
+                }
+              },
+              "queryRef": "fact_layer.Run Time (s)",
+              "nativeQueryRef": "Run Time (s)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Weld Time (s)"
+                }
+              },
+              "queryRef": "fact_layer.Weld Time (s)",
+              "nativeQueryRef": "Weld Time (s)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

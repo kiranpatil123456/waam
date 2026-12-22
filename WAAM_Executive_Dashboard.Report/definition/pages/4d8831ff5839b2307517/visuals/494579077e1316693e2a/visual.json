@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "494579077e1316693e2a",
+  "position": {
+    "x": 970,
+    "y": 0,
+    "z": 1,
+    "height": 1080,
+    "width": 950,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_layer"
+                    }
+                  },
+                  "Property": "layer"
+                }
+              },
+              "queryRef": "dim_layer.layer",
+              "nativeQueryRef": "Sum of layer",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Heat Input (kJ/mm, approx)"
+                }
+              },
+              "queryRef": "fact_layer.Heat Input (kJ/mm, approx)",
+              "nativeQueryRef": "Heat Input (kJ/mm, approx)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Arc Voltage Std (V) avg layers"
+                }
+              },
+              "queryRef": "fact_layer.Arc Voltage Std (V) avg layers",
+              "nativeQueryRef": "Arc Voltage Std (V) avg layers"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "76445d5d680d0e0e515d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Heat Input (kJ/mm, approx)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "014d394fc08b0b7da230",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Arc Voltage Std (V) avg layers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "87b23f756406d02cd329",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_layer"
+              }
+            },
+            "Property": "layer"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

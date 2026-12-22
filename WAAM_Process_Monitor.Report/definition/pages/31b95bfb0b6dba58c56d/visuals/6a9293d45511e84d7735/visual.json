@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "6a9293d45511e84d7735",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 0,
+    "z": 0,
+    "height": 281.07216494845358,
+    "width": 1910.103092783505,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Anomaly Candidate Layers"
+                }
+              },
+              "queryRef": "fact_layer.Anomaly Candidate Layers",
+              "nativeQueryRef": "Anomaly Candidate Layers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_setpoint_change"
+                    }
+                  },
+                  "Property": "Operator Setpoint Changes"
+                }
+              },
+              "queryRef": "fact_setpoint_change.Operator Setpoint Changes",
+              "nativeQueryRef": "Operator Setpoint Changes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6c4902e181186e8abe08",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Anomaly Candidate Layers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7803e9e5ee2a6d65665a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_setpoint_change"
+              }
+            },
+            "Property": "Operator Setpoint Changes"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "c86087902181bb5c0e2b",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 290.96907216494844,
+    "z": 1,
+    "height": 789.77319587628858,
+    "width": 1262.8453608247421,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_layer"
+                    }
+                  },
+                  "Property": "layer"
+                }
+              },
+              "queryRef": "dim_layer.layer",
+              "nativeQueryRef": "layer",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_setpoint_change"
+                    }
+                  },
+                  "Property": "Operator Setpoint Changes"
+                }
+              },
+              "queryRef": "fact_setpoint_change.Operator Setpoint Changes",
+              "nativeQueryRef": "Operator Setpoint Changes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_setpoint_change"
+                  }
+                },
+                "Property": "Operator Setpoint Changes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "86cb6ce4cb0e9a00262a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_layer"
+              }
+            },
+            "Property": "layer"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8ee540405ed88955807a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_setpoint_change"
+              }
+            },
+            "Property": "Operator Setpoint Changes"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

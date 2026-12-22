@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "a9d7264a9d4295e09db5",
+  "position": {
+    "x": 1273,
+    "y": 291,
+    "z": 2,
+    "height": 789,
+    "width": 647,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_setpoint_change"
+                    }
+                  },
+                  "Property": "signal"
+                }
+              },
+              "queryRef": "fact_setpoint_change.signal",
+              "nativeQueryRef": "signal",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_setpoint_change"
+                    }
+                  },
+                  "Property": "Operator Setpoint Changes"
+                }
+              },
+              "queryRef": "fact_setpoint_change.Operator Setpoint Changes",
+              "nativeQueryRef": "Operator Setpoint Changes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_setpoint_change"
+                  }
+                },
+                "Property": "Operator Setpoint Changes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dba89acc7035323dad3a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_setpoint_change"
+              }
+            },
+            "Property": "signal"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9063b97b67930d5a1407",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_setpoint_change"
+              }
+            },
+            "Property": "Operator Setpoint Changes"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

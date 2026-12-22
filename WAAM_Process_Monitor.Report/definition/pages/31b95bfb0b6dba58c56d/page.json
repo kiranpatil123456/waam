@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "31b95bfb0b6dba58c56d",
+  "displayName": "Anomalies and changes",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

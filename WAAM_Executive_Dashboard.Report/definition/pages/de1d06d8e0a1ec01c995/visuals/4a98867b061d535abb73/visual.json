@@ -1,0 +1,248 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "4a98867b061d535abb73",
+  "position": {
+    "x": 9.896907216494844,
+    "y": 87.092783505154628,
+    "z": 0,
+    "height": 190.020618556701,
+    "width": 1910.103092783505,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Arc-on Ratio"
+                }
+              },
+              "queryRef": "fact_layer.Arc-on Ratio",
+              "nativeQueryRef": "Arc-on Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Arc Start Failure Rate"
+                }
+              },
+              "queryRef": "fact_layer.Arc Start Failure Rate",
+              "nativeQueryRef": "Arc Start Failure Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_layer"
+                    }
+                  },
+                  "Property": "Anomaly Candidate Layers"
+                }
+              },
+              "queryRef": "fact_layer.Anomaly Candidate Layers",
+              "nativeQueryRef": "Anomaly Candidate Layers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_setpoint_change"
+                    }
+                  },
+                  "Property": "Operator Setpoint Changes"
+                }
+              },
+              "queryRef": "fact_setpoint_change.Operator Setpoint Changes",
+              "nativeQueryRef": "Operator Setpoint Changes"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "accentBar": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_layer.Arc-on Ratio"
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 9,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_layer.Arc Start Failure Rate"
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_layer.Anomaly Candidate Layers"
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 5,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_setpoint_change.Operator Setpoint Changes"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "afba42460c04a5e44a01",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Arc-on Ratio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "842c95158ed2ab0085b3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Arc Start Failure Rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2b9387b859ecca606823",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_layer"
+              }
+            },
+            "Property": "Anomaly Candidate Layers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "424780d478c675728711",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_setpoint_change"
+              }
+            },
+            "Property": "Operator Setpoint Changes"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
